@@ -1,0 +1,24 @@
+create table author (id int,a_name varchar(20) );
+
+alter table author add constraint p_key primary key (id);
+
+create table book (id int primary key , book_name varchar(30),price int ,auth_id int references author(id));
+
+
+
+create table author (id int,a_name varchar(20) );
+
+create table book (id int,book_name varchar(20),price int);
+
+alter table author add constraint auther primary key (id);
+
+alter table book add column auth_id INT;
+
+alter table book add constraint refrence_id foreign key (auth_id) references author(id);
+
+
+
+insert into author (id , a_name) values(1, 'kalam'),(2, 'gandhi'),(3, 'arun');
+
+insert into book (id , book_name, price, auth_id) values (101, 'wings of fire', 500, 1),(102, 'bio', 700, 2),(103, 'aruns', 400, 3),(104, 'data', 550, 2); 
+
